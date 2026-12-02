@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ArrowRight, Check, CloudRain, Coins, MapPin, Plus, Sparkles, Star, X } from 'lucide-react'
+import { ArrowRight, Check, CloudRain, Coins, MapPin, Plus, Route, Star, Sun, X } from 'lucide-react'
 import './journey.css'
 
 const intents = [
@@ -53,7 +53,7 @@ export default function JourneyLab({ experiences, businesses, guides, weather, r
   return <section className="journey">
     <div className="journey-heading"><span className="journey-kicker">PLANEJE NO SEU RITMO</span><h1>Seu dia na serra,<br /><em>do seu jeito.</em></h1><p>Escolha uma intenção. O roteiro considera as opções cadastradas e o clima em Lages.</p></div>
     <div className="credit-card"><Coins size={21}/><span><strong>{credits} créditos de demonstração</strong><small>Gerar um roteiro usa 1 crédito. Nenhuma cobrança é realizada.</small></span></div>
-    <div className="journey-panel"><h2>O que combina com você hoje?</h2><div className="intent-grid">{intents.map(value => <button key={value.id} className={intentId === value.id ? 'chosen' : ''} onClick={() => { setIntentId(value.id); setGenerated(false) }}>{value.label}{intentId === value.id && <Check size={15}/>}</button>)}</div><div className="weather-note">{wet ? <CloudRain size={18}/> : <Sparkles size={18}/>}<span>{weather.label}. {wet ? 'Experiências cobertas ganham prioridade.' : 'Experiências ao ar livre podem entrar no roteiro.'}</span></div><button className="journey-main" onClick={generate} disabled={credits < 1}><Sparkles size={18}/> Criar roteiro <ArrowRight size={18}/></button></div>
+    <div className="journey-panel"><h2>O que combina com você hoje?</h2><div className="intent-grid">{intents.map(value => <button key={value.id} className={intentId === value.id ? 'chosen' : ''} onClick={() => { setIntentId(value.id); setGenerated(false) }}>{value.label}{intentId === value.id && <Check size={15}/>}</button>)}</div><div className="weather-note">{wet ? <CloudRain size={18}/> : <Sun size={18}/>}<span>{weather.label}. {wet ? 'Experiências cobertas ganham prioridade.' : 'Experiências ao ar livre podem entrar no roteiro.'}</span></div><button className="journey-main" onClick={generate} disabled={credits < 1}><Route size={18}/> Criar roteiro <ArrowRight size={18}/></button></div>
     {notice && <p className="journey-notice" role="status">{notice}</p>}
     <div className="journey-section-title"><h2>{generated ? 'Seu roteiro sugerido' : 'Seu roteiro atual'}</h2><span>{route.length} paradas</span></div>
     {route.length ? <div className="journey-stops">{route.map((item,index) => <article key={item.id} className="journey-stop"><b>{String(index+1).padStart(2,'0')}</b><div><strong>{item.title || item.name}</strong><small><MapPin size={12}/>{city(item)} · {item.price || 'Consulte valores'}</small></div><button aria-label={'Remover ' + (item.title || item.name)} onClick={() => onRouteChange(route.filter(value => value.id !== item.id))}><X size={17}/></button></article>)}</div> : <p className="journey-empty">Gere um roteiro ou adicione lugares do catálogo.</p>}

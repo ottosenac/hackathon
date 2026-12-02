@@ -13,6 +13,7 @@ import './details.css'
 import './app-redesign.css'
 import './mobile-polish.css'
 import './natural-system.css'
+import './editorial-system.css'
 
 const visitorKey = localStorage.getItem('trilha-visitor') || crypto.randomUUID()
 localStorage.setItem('trilha-visitor', visitorKey)
@@ -45,7 +46,7 @@ function App() {
   useEffect(() => {
     if (!db) return
     db.from('experiences').select('*').order('created_at', { ascending: false }).then(({ data }) => {
-      if (data?.length) setExperiences(data.map(row => { const demo = demoExperiences.find(item => item.title === row.title) || {}; return { ...demo, ...row, price: row.price_label || demo.price, duration: row.duration_label || demo.duration, status: row.status_label || demo.status, colors: demo.colors || 'cyan, teal', icon: demo.icon || 'MapPin', reviews: row.review_count || demo.reviews || 0 } }))
+      if (data?.length) setExperiences(data.map(row => { const demo = demoExperiences.find(item => item.title === row.title) || {}; return { ...demo, ...row, photo: demo.photo || row.photo, latitude: demo.latitude || row.latitude, longitude: demo.longitude || row.longitude, price: row.price_label || demo.price, duration: row.duration_label || demo.duration, status: demo.status || row.status_label, colors: demo.colors || 'cyan, teal', icon: demo.icon || 'MapPin', reviews: row.review_count || demo.reviews || 0 } }))
     })
     db.from('saved_experiences').select('experience_id').eq('visitor_key', visitorKey).then(({ data }) => {
       if (data) setSaved(data.map(row => row.experience_id))
@@ -55,6 +56,13 @@ function App() {
   }, [])
   useEffect(() => localStorage.setItem('trilha-saved', JSON.stringify(saved)), [saved])
   useEffect(() => localStorage.setItem('trilha-route', JSON.stringify(route)), [route])
+  useEffect(() => {
+    const hideBrokenPhoto = event => {
+      if (event.target instanceof HTMLImageElement) event.target.style.display = 'none'
+    }
+    document.addEventListener('error', hideBrokenPhoto, true)
+    return () => document.removeEventListener('error', hideBrokenPhoto, true)
+  }, [])
   useEffect(() => { fetch('https://api.open-meteo.com/v1/forecast?latitude=-27.815&longitude=-50.326&current=weather_code,temperature_2m').then(r => r.json()).then(data => { const rainy = [51,53,55,61,63,65,80,81,82,95].includes(data.current.weather_code); setWeather(rainy ? { label: 'Chuva em Lages', icon: 'CloudRain', advice: 'Prefira cafés, museus e experiências cobertas.' } : { label: Math.round(data.current.temperature_2m) + '°C em Lages', icon: 'Sun', advice: 'Dia favorável para mirantes e caminhadas.' }) }).catch(() => {}) }, [])
   const filtered = useMemo(() => experiences.filter(item => (category === 'Todos' || item.category === category) && (item.title + ' ' + item.location).toLowerCase().includes(query.toLowerCase()) && (!featureFilter || item.amenities?.some(value => value.toLowerCase().includes(featureFilter.toLowerCase())) || (featureFilter === 'Acesso' && item.access))), [experiences, category, query, featureFilter])
   const mapPoints = [...experiences.map(item => ({ ...item, mapType: 'local' })), ...guides.map(item => ({ ...item, title: item.name, location: item.city, mapType: 'guide' })), ...businesses.map(item => ({ ...item, title: item.name, location: item.city, mapType: 'business' }))].filter(item => item.latitude && item.longitude)

@@ -1,0 +1,76 @@
+:root {
+  --pine: #233c37;
+  --ink: #202923;
+  --mist: #edece4;
+  --cyan: #b5c5b8;
+  --teal: #324d43;
+  --amber: #d9c49b;
+  --orange: #a5704e;
+  --violet: #b6aaa0;
+  --rose: #bd8d72;
+  --sky: #b6c4bd;
+}
+body { background: #e8e7df; color: var(--ink); }
+.app { background: #f7f6f0; }
+.header { padding: 18px 20px 13px; border-bottom: 1px solid #dcded4; }
+.brand-mark { width: 34px; height: 34px; border-radius: 3px; transform: none; background: #233c37; }
+.brand-lockup { gap: 10px; }
+.brand-lockup small { color: #77796d; font-size: 9px; letter-spacing: .19em; }
+.brand-lockup strong { font-size: 12px; font-weight: 650; }
+.header-actions select { border-radius: 3px; border-color: #d6d9cd; background: transparent; color: var(--ink); }
+.icon-button { width: 35px; height: 35px; border: 1px solid #d6d9cd; border-radius: 3px; background: transparent; color: var(--ink); }
+.editorial-intro { padding-top: 24px; }
+.editorial-intro > small, .section-heading small, .journey-kicker { color: #956943; font-size: 10px; letter-spacing: .18em; font-weight: 800; }
+.editorial-intro h1 { max-width: 500px; margin: 12px 0 23px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(34px, 9vw, 49px); line-height: 1.06; letter-spacing: -.035em; font-weight: 500; }
+.editorial-intro h1 em, .journey-heading h1 em { color: #647765; font-style: italic; font-weight: 500; }
+.editorial-search { min-height: 53px; border: 1px solid #cdd2c7; border-radius: 3px; background: #fffefa; }
+.editorial-search input { background: transparent; }
+.climate-ribbon { margin-top: 15px; padding: 12px 13px; border: 0; border-left: 3px solid #9b7352; border-radius: 0; background: #e8ebdf; color: #25392f; }
+.climate-ribbon b { font-size: 12px; }
+.climate-ribbon small { color: #5a695f; font-size: 10px; }
+.climate-ribbon button { border-radius: 2px; background: transparent; border: 1px solid #acb6a7; color: #25392f; font-weight: 700; }
+.featured-wrap { padding-top: 27px; }
+.section-heading { align-items: end; margin-bottom: 14px; }
+.section-heading h2, .journey-section-title h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.section-heading button { color: #355248; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.feature-card { height: 410px; border-radius: 5px; background: #5e6b5b; }
+.feature-card > img { display: block; }
+.feature-shade { background: linear-gradient(180deg, #10181229 0%, transparent 39%, #0d1b15ee 100%); }
+.feature-top { top: 14px; left: 14px; right: 14px; }
+.feature-top span { border-radius: 2px; background: #f6f2e8; color: #273b32; font-size: 10px; letter-spacing: .04em; }
+.feature-top button { border-radius: 2px; background: #f6f2e8; color: #5b6c58; }
+.feature-copy { left: 20px; right: 20px; bottom: 19px; }
+.feature-copy h2 { margin: 7px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 35px; font-weight: 500; letter-spacing: -.04em; line-height: 1.04; }
+.feature-copy > p { font-size: 12px; line-height: 1.45; color: #e2e4db; }
+.feature-copy b { color: #e0c58c; }
+.feature-copy > div > button { border-radius: 2px; background: #e8dfcd; color: #233c37; font-weight: 750; }
+.compact-list { padding-top: 29px; }
+.filter-row button { border-radius: 2px; background: transparent; border-color: #ccd3c8; color: #3d5147; }
+.filter-row .filter-active { background: #355248; border-color: #355248; }
+.rail-card, .experience-card, .guide-card, .business-card, .route-card { border-radius: 4px; background: #fffefa; box-shadow: none; border: 1px solid #dddfd5; }
+.rail-card img { height: 135px; }
+.rail-card small { color: #956943; }
+.rail-card h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; font-weight: 500; }
+.bottom-nav.floating { bottom: 0 !important; height: calc(68px + env(safe-area-inset-bottom)); width: 100%; max-width: 560px; padding: 8px 7px max(8px, env(safe-area-inset-bottom)); border: 0; border-top: 1px solid #d5d9cc; border-radius: 0; background: #f7f6f0 !important; box-shadow: 0 -5px 18px #1c2b2110; }
+.bottom-nav.floating button { color: #68766c; font-weight: 600; }
+.bottom-nav.floating .nav-active { color: #1e4036; }
+.map-fab { top: -14px !important; width: 52px !important; height: 52px !important; background: #25483b !important; border: 3px solid #f7f6f0 !important; box-shadow: 0 4px 10px #1c2b2126 !important; }
+.journey { padding-top: 29px; }
+.journey-heading h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(36px, 9vw, 48px); font-weight: 500; line-height: 1.06; letter-spacing: -.04em; }
+.credit-card, .journey-panel, .journey-stop, .guide-suggestion, .compare-result article, .journey-empty, .provider-info, .preference, .empty-route, .saved-list button { border-radius: 4px; box-shadow: none; }
+.credit-card { background: #e6e7dc; color: #243b32; border-left: 3px solid #a2724e; }
+.credit-card small { color: #56645a; }
+.journey-panel { background: #fffefa; border-color: #d7dbcf; }
+.journey-panel h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 23px; }
+.intent-grid button, .compare-pickers select, .compare-result button { border-radius: 3px; }
+.intent-grid button.chosen { background: #dfe7d9; border-color: #6f8b72; }
+.journey-main, .primary { border-radius: 3px; background: #29483b; }
+.guide-suggestion { background: #e6eadf; }
+.guide-suggestion h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.sheet, .guide-sheet, .preferences { border-radius: 7px 7px 0 0; background: #f7f6f0; }
+.facts span, .tag-list span, .amenities span, .guide-avatar, .business-symbol, .profile-top > div { border-radius: 3px; }
+.sheet-content h2, .guide-hero h2, .saved-screen h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+@media (min-width: 640px) {
+  .app { border-radius: 4px; }
+  .bottom-nav.floating { bottom: 24px !important; border-radius: 0 0 4px 4px; }
+}
