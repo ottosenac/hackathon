@@ -17,7 +17,7 @@ const intents = [
 const rainCodes = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95]
 const placeName = item => item.location || item.city || 'Serra Catarinense'
 
-export default function JourneyLab({ experiences, businesses, weather, route, onRouteChange, onOpenPlace, onOpenCompare }) {
+export default function JourneyLab({ experiences, businesses, weather, route, onRouteChange, onOpenPlace, onOpenCompare, onGenerated }) {
   const [destinationId, setDestinationId] = useState('all')
   const [intentId, setIntentId] = useState('aconchego')
   const [days, setDays] = useState(1)
@@ -69,6 +69,7 @@ export default function JourneyLab({ experiences, businesses, weather, route, on
     localStorage.setItem('trilha-demo-credits', String(next))
     setCredits(next)
     onRouteChange(proposed)
+    onGenerated?.()
     setGenerated(true)
     setNotice('Roteiro pronto. Abra cada parada para conferir os detalhes antes de viajar.')
     if (window.matchMedia('(max-width: 760px)').matches) requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))

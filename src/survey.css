@@ -1,0 +1,79 @@
+.survey-page{max-width:920px;margin:0 auto;padding:76px 30px 100px;color:#1d3934}
+.t-account-button{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #c9d8ce;border-radius:50%;background:#e8eee8;color:#174d4a;font-size:15px;font-weight:800;cursor:pointer}
+.t-auth-loading{display:grid;place-items:center;min-height:100vh;background:#f8f7f2;color:#174d4a;font-size:15px;font-weight:800}
+.survey-hero{padding:40px 46px 36px;background:#e9eee6}
+.survey-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c65f3e;font-size:12px;font-weight:800;letter-spacing:.13em}
+.survey-hero h1,.survey-complete h1{max-width:660px;margin:18px 0 14px;font-size:clamp(38px,5vw,62px);line-height:1.07;letter-spacing:-.055em}
+.survey-hero>p,.survey-complete>p{max-width:690px;color:#596e63;font-size:16px;line-height:1.6}
+.survey-progress{display:flex;align-items:center;gap:18px;margin-top:30px;color:#517065;font-size:12px;font-weight:800}
+.survey-progress>div{height:6px;flex:1;background:#cddbd0}
+.survey-progress b{display:block;height:100%;background:#d76642;transition:width .2s}
+.survey-page form{background:#fff;border:1px solid #dce4db;border-top:0;padding:10px 46px 42px}
+.survey-question{min-width:0;margin:0;padding:27px 0;border:0;border-bottom:1px solid #e6ebe5}
+.survey-question legend{float:left;width:100%;padding:0;font-size:18px;font-weight:800;line-height:1.35}
+.survey-question legend small{font-size:12px;font-weight:500;color:#708277}
+.survey-question>p{clear:both;margin:8px 0 15px;color:#738178;font-size:12px}
+.survey-options{clear:both;display:flex;flex-wrap:wrap;gap:9px;padding-top:15px}
+.survey-question>p+.survey-options{padding-top:0}
+.survey-choice{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 14px;border:1px solid #d6dfd5;background:#fbfbf8;color:#274a41;text-align:left;font-size:13px;font-weight:650;cursor:pointer}
+.survey-choice:hover,.survey-scale button:hover{border-color:#68877d}
+.survey-choice.selected,.survey-scale button.selected{border-color:#174d4a;background:#e2ebe5;color:#174d4a}
+.survey-control{display:grid;place-items:center;width:16px;height:16px;flex:none;border:1px solid #8ca99c;color:#174d4a}
+.survey-choice.selected .survey-control{border-color:#174d4a;background:#174d4a;color:#fff}
+.survey-other,.survey-question textarea{display:block;width:100%;margin-top:12px;padding:12px;border:1px solid #cfdcd1;border-radius:0;background:#fff;color:#1d3934;font:inherit;font-size:14px}
+.survey-other:focus,.survey-question textarea:focus{outline:2px solid #a3beb0;outline-offset:1px}
+.survey-question textarea{clear:both;resize:vertical;margin-top:15px}
+.survey-scale{clear:both;display:flex;gap:9px;padding-top:17px}
+.survey-scale button{min-width:55px;height:46px;border:1px solid #d6dfd5;background:#fbfbf8;color:#274a41;font-size:14px;font-weight:800;cursor:pointer}
+.survey-scale button:last-child{padding:0 14px;font-size:12px}
+.survey-scale-labels{display:flex;justify-content:space-between;gap:15px;margin-top:8px;color:#7d8a80;font-size:11px}
+.survey-rating{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}
+.survey-rating button{min-width:0!important;width:100%;padding:0!important;font-size:14px!important}
+.survey-submit{padding-top:27px}
+.survey-submit>p{margin:0 0 16px;color:#6d7d72;font-size:12px;line-height:1.5}
+.survey-submit .survey-error{color:#a3422c;font-weight:800}
+.survey-submit>button,.survey-complete>button{display:flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:0 25px;border:0;background:#d76642;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.survey-submit>button:disabled{opacity:.55;cursor:wait}
+.survey-complete{min-height:62vh;padding-top:105px;text-align:center}
+.survey-complete .survey-eyebrow{justify-content:center}
+.survey-complete h1,.survey-complete>p{margin-left:auto;margin-right:auto}
+.survey-complete>button{margin:28px auto 0}
+.survey-success-icon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 25px;background:#e2ebe5;color:#174d4a}
+@media(max-width:700px){.survey-page{padding:28px 18px 90px}.survey-hero{padding:28px 22px}.survey-hero>p{font-size:14px}.survey-page form{padding:0 22px 28px}.survey-question{padding:24px 0}.survey-question legend{font-size:16px}.survey-options{gap:7px}.survey-choice{font-size:12px}.survey-progress{display:block}.survey-progress>div{margin-top:9px}.survey-scale{flex-wrap:wrap}.survey-scale button{min-width:44px;height:44px}.survey-scale button:last-child{flex-basis:100%}.survey-complete{padding-top:80px}}
+@media(max-width:700px){.survey-rating{grid-template-columns:repeat(6,minmax(0,1fr))}.survey-rating button:last-child{grid-column:5/span 2;flex-basis:auto}}
+.account-page{max-width:1120px;min-height:62vh;margin:0 auto;padding:78px 28px 95px;color:#1d3934}
+.account-header{position:relative;padding-bottom:30px;border-bottom:1px solid #dce4db}
+.account-header h1,.account-intro h1{margin:14px 0 10px;font-size:clamp(42px,5vw,64px);line-height:1.06;letter-spacing:-.05em}
+.account-header p,.account-intro p,.account-panel p,.account-test p{color:#607369;line-height:1.55}
+.account-header>button{position:absolute;right:0;bottom:33px;display:flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid #cdd9d0;background:transparent;color:#174d4a;font-weight:800;cursor:pointer}
+.account-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:26px}
+.account-panel{padding:26px;border:1px solid #dce4db;background:#fff}
+.account-panel h2,.account-test h2{margin:0 0 8px;font-size:23px}
+.account-panel p{margin:0 0 20px;font-size:14px}
+.account-panel small,.account-form small,.account-note{display:block;margin-top:16px;color:#76867b;font-size:11px;line-height:1.5}
+.account-styles{display:flex;flex-wrap:wrap;gap:8px}
+.account-styles button{padding:11px 15px;border:1px solid #d6dfd5;background:#fbfbf8;color:#174d4a;font-weight:800;cursor:pointer}
+.account-styles button.selected{background:#174d4a;color:#fff}
+.account-stats{display:grid;justify-items:start;align-content:start;background:#174d4a;color:#fff}
+.account-stats strong{margin-top:12px;font-size:58px;line-height:1}
+.account-stats button,.account-test button{display:flex;align-items:center;gap:6px;margin-top:25px;padding:0;border:0;background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.account-test{display:flex;align-items:center;gap:18px;margin-top:16px;padding:23px 26px;background:#e9eee6}
+.account-test>div{flex:1}
+.account-test p{margin:0;font-size:13px}
+.account-test button{margin:0}
+.account-entry{display:grid;grid-template-columns:1fr 430px;gap:65px;align-items:start}
+.account-intro{padding-top:55px}
+.account-intro>div{display:flex;align-items:center;gap:12px;margin-top:32px;padding:20px;background:#e9eee6;color:#174d4a;font-size:14px;line-height:1.5}
+.account-form{border:1px solid #dce4db;background:#fff}
+.account-switch{display:grid;grid-template-columns:1fr 1fr}
+.account-switch button{min-height:52px;border:0;border-bottom:1px solid #dce4db;background:#f5f6f1;color:#698076;font-weight:800;cursor:pointer}
+.account-switch button.selected{border-bottom:3px solid #d76642;background:#fff;color:#174d4a}
+.account-form form{padding:30px}
+.account-form h2{margin:0 0 22px;font-size:25px}
+.account-form label{display:block;margin:17px 0;color:#274a41;font-size:12px;font-weight:800}
+.account-form input{display:block;width:100%;min-height:48px;margin-top:7px;padding:0 12px;border:1px solid #cfdcd1;border-radius:0;background:#fff;color:#1d3934;font:inherit;font-size:14px}
+.account-submit{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;min-height:50px;margin-top:22px;border:0;background:#d76642;color:#fff;font-weight:800;cursor:pointer}
+.account-submit:disabled{opacity:.6;cursor:wait}
+.account-error{color:#a3422c;font-size:12px;font-weight:800}
+@media(max-width:850px){.account-entry{grid-template-columns:1fr;gap:25px}.account-intro{padding-top:0}.account-layout{grid-template-columns:1fr}}
+@media(max-width:700px){.account-page{padding:38px 20px 90px}.account-header>button{position:static;margin-top:16px}.account-test{align-items:flex-start;flex-wrap:wrap}.account-test button{margin-left:40px}.account-form form{padding:23px}}

@@ -23,6 +23,13 @@ export const seals = [
   { id: 'achievement-first', category: 'achievement', title: 'Primeiro carimbo', subtitle: 'Registre sua primeira visita', symbol: '01', color: '#d66b46', threshold: 1 },
   { id: 'achievement-three-cities', category: 'achievement', title: 'Pela Serra', subtitle: 'Conheça três municípios', symbol: '03', color: '#537d75', threshold: 3 },
   { id: 'achievement-five-stops', category: 'achievement', title: 'Explorador regional', subtitle: 'Registre cinco visitas', symbol: '05', color: '#a4744b', threshold: 5 },
+  { id: 'action-first-login', category: 'achievement', title: 'Primeiros passos', subtitle: 'Crie seu perfil de viajante', symbol: 'EU', color: '#567d73' },
+  { id: 'action-curious', category: 'achievement', title: 'Olhar curioso', subtitle: 'Abra três perfis de locais', symbol: '03', color: '#ba7650' },
+  { id: 'action-agenda', category: 'achievement', title: 'Na agenda', subtitle: 'Conheça um evento regional', symbol: 'EV', color: '#9e6d78' },
+  { id: 'action-map', category: 'achievement', title: 'Pelo mapa', subtitle: 'Explore os pontos no mapa', symbol: 'MP', color: '#578181' },
+  { id: 'action-saved', category: 'achievement', title: 'Meu caderno', subtitle: 'Salve dois locais para depois', symbol: '02', color: '#aa7954' },
+  { id: 'action-route', category: 'achievement', title: 'Roteirista', subtitle: 'Monte um roteiro no app', symbol: 'RT', color: '#647d58' },
+  { id: 'action-feedback', category: 'achievement', title: 'Voz da Serra', subtitle: 'Envie sua avaliação do MVP', symbol: '★', color: '#b96b4e' },
 ]
 
 export const sealCategories = [
@@ -60,12 +67,19 @@ export function checkinFromInput(input, now = Date.now()) {
   return { seal }
 }
 
-export function achievedSeals(checkins) {
+export function achievedSeals(checkins, activity = {}, isLoggedIn = false) {
   const earned = new Set(checkins.map(item => item.sealId))
   const cities = seals.filter(item => item.category === 'municipality' && earned.has(item.id)).length
   return {
     'achievement-first': checkins.length >= 1,
     'achievement-three-cities': cities >= 3,
     'achievement-five-stops': checkins.length >= 5,
+    'action-first-login': isLoggedIn,
+    'action-curious': (activity.places || []).length >= 3,
+    'action-agenda': (activity.events || []).length >= 1,
+    'action-map': (activity.mapOpens || 0) >= 1,
+    'action-saved': (activity.saved || []).length >= 2,
+    'action-route': (activity.routes || 0) >= 1,
+    'action-feedback': !!activity.feedback,
   }
 }
