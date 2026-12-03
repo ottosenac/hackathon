@@ -9,6 +9,8 @@
 .survey-progress>div{height:6px;flex:1;background:#cddbd0}
 .survey-progress b{display:block;height:100%;background:#d76642;transition:width .2s}
 .survey-page form{background:#fff;border:1px solid #dce4db;border-top:0;padding:10px 46px 42px}
+.survey-section-title{margin:32px 0 0;padding:0 0 10px;border-bottom:2px solid #d9e4da;color:#174d4a;font-size:15px;font-weight:800;letter-spacing:.02em}
+.survey-section-title+.survey-question{padding-top:22px}
 .survey-question{min-width:0;margin:0;padding:27px 0;border:0;border-bottom:1px solid #e6ebe5}
 .survey-question legend{float:left;width:100%;padding:0;font-size:18px;font-weight:800;line-height:1.35}
 .survey-question legend small{font-size:12px;font-weight:500;color:#708277}

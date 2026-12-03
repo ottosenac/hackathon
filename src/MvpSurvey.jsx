@@ -3,66 +3,107 @@ import { ArrowRight, Check, ClipboardList } from 'lucide-react'
 import './survey.css'
 
 const questions = [
-  { key: 'profile', type: 'single', options: ['family', 'couple', 'friends', 'solo', 'other'] },
-  { key: 'sources', type: 'multi', options: ['maps', 'social', 'friends_source', 'city_site', 'ai', 'other'] },
   { key: 'purpose', type: 'single', options: ['immediately', 'partly', 'no'] },
-  { key: 'login', type: 'single', options: ['easy', 'hard', 'unable', 'not_tested'] },
+  { key: 'interest', type: 'single', options: ['yes', 'partly', 'no'] },
+  { key: 'problem', type: 'text' },
   { key: 'tested', type: 'multi', options: ['events', 'cities', 'businesses', 'map', 'route', 'passport', 'none'] },
   { key: 'navigation', type: 'single', options: ['easy', 'some_difficulty', 'needed_help', 'unable'] },
   { key: 'found', type: 'single', options: ['yes', 'partly', 'no'] },
-  { key: 'issues', type: 'single', options: ['no', 'yes'] },
-  { key: 'information', type: 'single', options: ['sufficient', 'partly', 'insufficient'] },
-  { key: 'useful', type: 'single', options: ['agenda', 'cities', 'businesses', 'map', 'route', 'passport', 'other'] },
-  { key: 'advantage', type: 'single', options: ['many', 'some', 'no_difference', 'alternatives'] },
+  { key: 'organization', type: 'single', options: ['much', 'reasonable', 'little', 'not_at_all'] },
+  { key: 'visual', type: 'single', options: ['excellent', 'good', 'regular', 'bad', 'very_bad'] },
+  { key: 'information', type: 'single', options: ['sufficient', 'partly', 'insufficient', 'not_tested'] },
+  { key: 'missing', type: 'text', optional: true },
+  { key: 'useful', type: 'single', options: ['events', 'cities', 'businesses', 'map', 'route', 'passport', 'none', 'other'] },
+  { key: 'blocker', type: 'multi', options: ['no_issues', 'prototype', 'bug', 'not_found', 'not_tested'] },
+  { key: 'discovery', type: 'single', options: ['much', 'yes', 'little', 'no', 'not_tested'] },
+  { key: 'advantage', type: 'single', options: ['many', 'some', 'no_difference', 'alternatives', 'not_sure'] },
   { key: 'reuse', type: 'single', options: ['certainly', 'probably', 'maybe', 'no'] },
+  { key: 'recommend', type: 'single', options: ['yes', 'maybe', 'no'] },
   { key: 'rating', type: 'rating' },
-  { key: 'improvement', type: 'text', optional: true },
+  { key: 'positive', type: 'text' },
+  { key: 'improvement', type: 'text' },
 ]
 
-const text = {
+const sections = { 0: 'first', 3: 'navigation', 8: 'features', 12: 'value', 16: 'overall' }
+const blockerNeedsDetail = values => values?.some(value => ['prototype', 'bug', 'not_found'].includes(value))
+const answered = value => Array.isArray(value) ? value.length > 0 : value !== undefined && String(value).trim() !== ''
+
+const copy = {
   pt: {
-    eyebrow: 'TESTE DO MVP', title: 'Ajude a melhorar o Turistaí', intro: 'Antes de responder, explore um evento, um local ou negócio, tente usar o mapa e crie seu perfil. São 14 perguntas rápidas, sem pedir seu nome.', progress: 'perguntas respondidas', optional: 'opcional', otherPrompt: 'Qual?', issuePrompt: 'Onde você ficou perdido ou o que não funcionou?', missingPrompt: 'O que faltou? Por exemplo: horário, preço, acesso ou contato.', changePrompt: 'Se pudesse mudar apenas uma coisa, o que seria?', missing: 'Responda às perguntas obrigatórias e detalhe as opções “Outro” ou “Sim”.', error: 'Não foi possível salvar. Confira sua conexão e tente novamente.', sending: 'Enviando...', send: 'Enviar avaliação', privacy: 'A resposta fica vinculada ao seu perfil de teste no Supabase para análise do Serra InsightHub. Não pedimos nome, telefone ou e-mail.', success: 'Obrigado por testar!', saved: 'Sua resposta foi registrada. Ela ajudará a equipe a melhorar o Turistaí.', explore: 'Continuar explorando',
-    q: ['1. Com quem você costuma fazer viagens curtas ou passeios?', '2. Onde costuma buscar informações para planejar esses passeios?', '3. Ao entrar no Turistaí, você entendeu a finalidade da plataforma?', '4. Como foi criar o perfil ou entrar com usuário e senha?', '5. O que você conseguiu testar no app?', '6. Você conseguiu navegar sem precisar de ajuda?', '7. Encontrou as informações que procurava?', '8. Alguma função falhou ou você ficou sem saber como continuar?', '9. As informações sobre os locais ajudaram na escolha do passeio?', '10. Qual recurso foi mais útil?', '11. Comparado à sua pesquisa habitual, o Turistaí trouxe vantagem?', '12. Você usaria o Turistaí numa próxima viagem?', '13. De 0 a 10, que nota daria à experiência?', '14. O que deveríamos melhorar primeiro?'],
-    hints: ['', 'Selecione todas as opções que usa.', '', '', 'Selecione tudo o que tentou.', '', '', '', 'Se faltou algo, conte abaixo.', '', '', '', '0 = muito ruim; 10 = excelente.', 'Resposta aberta.'],
-    labels: { family: 'Família', couple: 'Casal', friends: 'Amigos', solo: 'Sozinho(a)', other: 'Outro', maps: 'Google / Maps', social: 'Instagram ou outras redes', friends_source: 'Amigos e família', city_site: 'Sites de turismo ou prefeituras', ai: 'Ferramentas de IA', immediately: 'Sim, imediatamente', partly: 'Parcialmente', no: 'Não', easy: 'Sim, facilmente', hard: 'Consegui, mas foi difícil', unable: 'Não consegui', not_tested: 'Não testei', events: 'Agenda de eventos', cities: 'Perfis dos municípios', businesses: 'Estabelecimentos', map: 'Mapa', route: 'Roteiro', passport: 'Passaporte e selos', none: 'Não consegui testar', some_difficulty: 'Sim, com algumas dificuldades', needed_help: 'Precisei de ajuda', yes: 'Sim', sufficient: 'Sim, foram suficientes', insufficient: 'Não foram suficientes', agenda: 'Agenda regional', many: 'Muitas vantagens', some: 'Algumas vantagens', no_difference: 'Não percebi diferença', alternatives: 'Prefiro outras ferramentas', certainly: 'Com certeza', probably: 'Provavelmente', maybe: 'Talvez' },
+    eyebrow: 'TESTE DO MVP', title: 'Como foi usar o Turistaí?', intro: 'Explore o app como se planejasse um passeio pela Serra Catarinense. Depois, responda com base no que conseguiu testar. Alguns recursos ainda são demonstrativos; conte quando encontrar uma demonstração ou um erro.', progress: 'perguntas respondidas', optional: 'opcional', otherPrompt: 'Qual recurso?', blockerPrompt: 'Qual recurso você tentou usar e o que aconteceu?', missing: 'Responda às perguntas obrigatórias e detalhe as opções selecionadas.', error: 'Não foi possível salvar. Confira sua conexão e tente novamente.', sending: 'Enviando...', send: 'Enviar avaliação', privacy: 'Sua resposta fica vinculada ao perfil de teste para que o Serra InsightHub possa analisar o MVP. Não pedimos seu nome, telefone ou e-mail.', success: 'Obrigado por testar!', saved: 'Sua resposta foi registrada e ajudará a melhorar o Turistaí.', explore: 'Continuar explorando', loading: 'Carregando pesquisa...',
+    sections: { first: 'Primeira impressão', navigation: 'Navegação', features: 'Informações e funcionalidades', value: 'Valor da solução', overall: 'Avaliação geral' },
+    q: [
+      'Ao acessar o Turistaí, você entendeu a finalidade da plataforma?',
+      'A apresentação inicial despertou seu interesse em continuar navegando?',
+      'Na sua opinião, qual problema o Turistaí pretende resolver?',
+      'Quais partes você conseguiu explorar?',
+      'Você conseguiu navegar sem precisar de ajuda?',
+      'Encontrou facilmente o conteúdo que procurava?',
+      'A organização das informações facilitou sua navegação?',
+      'Como você avalia o visual da plataforma?',
+      'As informações dos locais foram suficientes para avaliar um passeio?',
+      'Qual informação importante faltou sobre algum local?',
+      'Qual recurso testado foi mais útil?',
+      'Durante o teste, você encontrou algum destes casos?',
+      'O Turistaí ajudou você a descobrir lugares ou eventos que não conhecia?',
+      'Comparado à sua pesquisa habitual, o Turistaí trouxe alguma vantagem?',
+      'Você usaria o Turistaí antes ou durante uma viagem?',
+      'Você recomendaria o Turistaí a alguém que quer conhecer a Serra Catarinense?',
+      'De 0 a 10, que nota você daria à experiência de teste?',
+      'Qual foi o ponto mais positivo do que você testou?',
+      'Se pudéssemos melhorar apenas uma coisa agora, o que deveria ser?',
+    ],
+    hints: { tested: 'Selecione tudo o que você realmente abriu ou tentou usar.', blocker: 'Selecione todos os casos. Diferencie uma função demonstrativa de um erro inesperado.', rating: '0 = muito ruim; 10 = excelente.' },
+    placeholders: { problem: 'Escreva com suas palavras.', missing: 'Ex.: horário, preço, acesso, contato. Se não faltou nada, pode deixar em branco.', positive: 'O que funcionou melhor para você?', improvement: 'Descreva a melhoria mais importante.' },
+    labels: { immediately: 'Sim, imediatamente', partly: 'Parcialmente', no: 'Não', yes: 'Sim', events: 'Agenda de eventos', cities: 'Perfis dos municípios', businesses: 'Locais e estabelecimentos', map: 'Mapa', route: 'Roteiro', passport: 'Passaporte e selos', none: 'Nenhuma', easy: 'Sim, facilmente', some_difficulty: 'Sim, com alguma dificuldade', needed_help: 'Precisei de ajuda', unable: 'Não consegui', much: 'Muito', reasonable: 'Razoavelmente', little: 'Pouco', not_at_all: 'Nada', excellent: 'Excelente', good: 'Bom', regular: 'Regular', bad: 'Ruim', very_bad: 'Muito ruim', sufficient: 'Sim, foram suficientes', insufficient: 'Não foram suficientes', not_tested: 'Não testei', other: 'Outro', no_issues: 'Não encontrei problemas', prototype: 'Encontrei uma função apenas demonstrativa', bug: 'Encontrei um erro inesperado', not_found: 'Não encontrei a função que procurava', many: 'Muitas vantagens', some: 'Algumas vantagens', no_difference: 'Não percebi diferença', alternatives: 'Prefiro outras ferramentas', not_sure: 'Ainda não sei', certainly: 'Com certeza', probably: 'Provavelmente', maybe: 'Talvez' },
   },
   en: {
-    eyebrow: 'MVP TEST', title: 'Help improve Turistaí', intro: 'Before answering, explore an event, place or business, try the map, and create your profile. There are 14 short questions; no name is required.', progress: 'questions answered', optional: 'optional', otherPrompt: 'Which one?', issuePrompt: 'Where did you get stuck or what did not work?', missingPrompt: 'What was missing? For example: hours, price, access or contact.', changePrompt: 'If you could change one thing, what would it be?', missing: 'Answer the required questions and explain “Other” or “Yes” where selected.', error: 'Could not save. Check your connection and try again.', sending: 'Sending...', send: 'Send feedback', privacy: 'Your response is linked to your test profile in Supabase for Serra InsightHub to review. We do not ask for your name, phone or email.', success: 'Thanks for testing!', saved: 'Your response was saved. It will help the team improve Turistaí.', explore: 'Keep exploring',
-    q: ['1. Who do you usually travel with on short trips?', '2. Where do you look for information to plan them?', '3. Did you understand the purpose of Turistaí when you opened it?', '4. How was creating a profile or signing in?', '5. What did you test in the app?', '6. Could you navigate without help?', '7. Did you find the information you wanted?', '8. Did anything fail or leave you unsure what to do next?', '9. Did the place information help you choose an outing?', '10. Which feature was most useful?', '11. Compared with your usual research, did Turistaí offer an advantage?', '12. Would you use Turistaí on a future trip?', '13. How would you rate the experience from 0 to 10?', '14. What should we improve first?'],
-    hints: ['', 'Select all that apply.', '', '', 'Select all you tried.', '', '', '', 'If something was missing, tell us below.', '', '', '', '0 = very poor; 10 = excellent.', 'Open response.'],
-    labels: { family: 'Family', couple: 'Partner', friends: 'Friends', solo: 'Alone', other: 'Other', maps: 'Google / Maps', social: 'Instagram or social media', friends_source: 'Friends and family', city_site: 'Tourism or city websites', ai: 'AI tools', immediately: 'Yes, immediately', partly: 'Partly', no: 'No', easy: 'Yes, easily', hard: 'I could, but it was difficult', unable: 'I could not', not_tested: 'I did not test it', events: 'Event calendar', cities: 'City profiles', businesses: 'Businesses', map: 'Map', route: 'Itinerary', passport: 'Passport and badges', none: 'I could not test it', some_difficulty: 'Yes, with some difficulty', needed_help: 'I needed help', yes: 'Yes', sufficient: 'Yes, sufficient', insufficient: 'Not sufficient', agenda: 'Regional calendar', many: 'Many advantages', some: 'Some advantages', no_difference: 'I noticed no difference', alternatives: 'I prefer other tools', certainly: 'Definitely', probably: 'Probably', maybe: 'Maybe' },
+    eyebrow: 'MVP TEST', title: 'How was Turistaí to use?', intro: 'Explore the app as if planning a trip to Serra Catarinense. Then answer based on what you could test. Some features are still demos; tell us when you find a demo or an error.', progress: 'questions answered', optional: 'optional', otherPrompt: 'Which feature?', blockerPrompt: 'Which feature did you try and what happened?', missing: 'Answer the required questions and explain the selected options.', error: 'Could not save. Check your connection and try again.', sending: 'Sending...', send: 'Send feedback', privacy: 'Your answer is linked to your test profile so Serra InsightHub can review the MVP. We do not ask for your name, phone or email.', success: 'Thanks for testing!', saved: 'Your answer was saved and will help improve Turistaí.', explore: 'Keep exploring', loading: 'Loading survey...',
+    sections: { first: 'First impression', navigation: 'Navigation', features: 'Information and features', value: 'Value', overall: 'Overall experience' },
+    q: ['Did you understand the purpose of Turistaí when you opened it?', 'Did the opening page make you want to continue exploring?', 'In your own words, what problem does Turistaí try to solve?', 'Which parts did you explore?', 'Could you navigate without help?', 'Could you find the content you wanted?', 'Did the information layout help you navigate?', 'How would you rate the visual design?', 'Was the place information sufficient to assess an outing?', 'What important information was missing from a place?', 'Which feature you tested was most useful?', 'Did you encounter any of these situations while testing?', 'Did Turistaí help you discover places or events you did not know?', 'Compared with your usual research, did Turistaí offer an advantage?', 'Would you use Turistaí before or during a trip?', 'Would you recommend it to someone visiting Serra Catarinense?', 'From 0 to 10, how would you rate this test experience?', 'What was the best part of what you tested?', 'If we could improve one thing now, what should it be?'],
+    hints: { tested: 'Select what you actually opened or tried.', blocker: 'Select all that apply. Distinguish a demo feature from an unexpected error.', rating: '0 = very poor; 10 = excellent.' },
+    placeholders: { problem: 'Describe it in your own words.', missing: 'E.g. hours, price, access, contact. Leave blank if nothing was missing.', positive: 'What worked best for you?', improvement: 'Describe the most important improvement.' },
+    labels: { immediately: 'Yes, immediately', partly: 'Partly', no: 'No', yes: 'Yes', events: 'Event calendar', cities: 'City profiles', businesses: 'Places and businesses', map: 'Map', route: 'Itinerary', passport: 'Passport and badges', none: 'None', easy: 'Yes, easily', some_difficulty: 'Yes, with some difficulty', needed_help: 'I needed help', unable: 'I could not', much: 'A lot', reasonable: 'Somewhat', little: 'A little', not_at_all: 'Not at all', excellent: 'Excellent', good: 'Good', regular: 'Fair', bad: 'Poor', very_bad: 'Very poor', sufficient: 'Yes, sufficient', insufficient: 'Not sufficient', not_tested: 'I did not test it', other: 'Other', no_issues: 'I found no problems', prototype: 'I found a demo-only feature', bug: 'I found an unexpected error', not_found: 'I could not find the feature', many: 'Many advantages', some: 'Some advantages', no_difference: 'I noticed no difference', alternatives: 'I prefer other tools', not_sure: 'I am not sure yet', certainly: 'Definitely', probably: 'Probably', maybe: 'Maybe' },
   },
   es: {
-    eyebrow: 'PRUEBA DEL MVP', title: 'Ayúdanos a mejorar Turistaí', intro: 'Antes de responder, explora un evento, lugar o negocio, prueba el mapa y crea tu perfil. Son 14 preguntas breves y no pedimos tu nombre.', progress: 'preguntas respondidas', optional: 'opcional', otherPrompt: '¿Cuál?', issuePrompt: '¿Dónde te perdiste o qué no funcionó?', missingPrompt: '¿Qué faltó? Por ejemplo: horario, precio, acceso o contacto.', changePrompt: 'Si pudieras cambiar una sola cosa, ¿cuál sería?', missing: 'Responde las preguntas obligatorias y explica “Otro” o “Sí” cuando corresponda.', error: 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.', sending: 'Enviando...', send: 'Enviar opinión', privacy: 'Tu respuesta queda vinculada a tu perfil de prueba en Supabase para que Serra InsightHub la analice. No pedimos nombre, teléfono ni correo.', success: '¡Gracias por probarla!', saved: 'Tu respuesta quedó registrada y ayudará a mejorar Turistaí.', explore: 'Seguir explorando',
-    q: ['1. ¿Con quién sueles hacer viajes cortos?', '2. ¿Dónde buscas información para planearlos?', '3. ¿Entendiste la finalidad de Turistaí al entrar?', '4. ¿Cómo fue crear el perfil o iniciar sesión?', '5. ¿Qué pudiste probar en la aplicación?', '6. ¿Pudiste navegar sin ayuda?', '7. ¿Encontraste la información que buscabas?', '8. ¿Algo falló o no supiste cómo continuar?', '9. ¿La información de los lugares te ayudó a elegir un paseo?', '10. ¿Qué recurso fue más útil?', '11. Frente a tu forma habitual de investigar, ¿Turistaí ofrece alguna ventaja?', '12. ¿Usarías Turistaí en un próximo viaje?', '13. De 0 a 10, ¿qué nota darías a la experiencia?', '14. ¿Qué deberíamos mejorar primero?'],
-    hints: ['', 'Selecciona todas las opciones que correspondan.', '', '', 'Selecciona todo lo que intentaste.', '', '', '', 'Si faltó algo, cuéntanos abajo.', '', '', '', '0 = muy mala; 10 = excelente.', 'Respuesta abierta.'],
-    labels: { family: 'Familia', couple: 'Pareja', friends: 'Amigos', solo: 'Solo(a)', other: 'Otro', maps: 'Google / Maps', social: 'Instagram u otras redes', friends_source: 'Amigos y familia', city_site: 'Sitios turísticos o municipales', ai: 'Herramientas de IA', immediately: 'Sí, inmediatamente', partly: 'Parcialmente', no: 'No', easy: 'Sí, fácilmente', hard: 'Pude, pero fue difícil', unable: 'No pude', not_tested: 'No lo probé', events: 'Agenda de eventos', cities: 'Perfiles municipales', businesses: 'Negocios', map: 'Mapa', route: 'Itinerario', passport: 'Pasaporte y sellos', none: 'No pude probarla', some_difficulty: 'Sí, con dificultades', needed_help: 'Necesité ayuda', yes: 'Sí', sufficient: 'Sí, suficiente', insufficient: 'Insuficiente', agenda: 'Agenda regional', many: 'Muchas ventajas', some: 'Algunas ventajas', no_difference: 'No noté diferencia', alternatives: 'Prefiero otras herramientas', certainly: 'Con seguridad', probably: 'Probablemente', maybe: 'Tal vez' },
+    eyebrow: 'PRUEBA DEL MVP', title: '¿Cómo fue usar Turistaí?', intro: 'Explora la aplicación como si planearas una visita a la Serra Catarinense. Responde según lo que pudiste probar. Algunas funciones son demostraciones; cuéntanos si encuentras una demostración o un error.', progress: 'preguntas respondidas', optional: 'opcional', otherPrompt: '¿Qué función?', blockerPrompt: '¿Qué función intentaste usar y qué ocurrió?', missing: 'Responde las preguntas obligatorias y explica las opciones elegidas.', error: 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.', sending: 'Enviando...', send: 'Enviar opinión', privacy: 'Tu respuesta queda vinculada a tu perfil de prueba para que Serra InsightHub analice el MVP. No pedimos nombre, teléfono ni correo.', success: '¡Gracias por probarla!', saved: 'Tu respuesta quedó registrada y ayudará a mejorar Turistaí.', explore: 'Seguir explorando', loading: 'Cargando encuesta...',
+    sections: { first: 'Primera impresión', navigation: 'Navegación', features: 'Información y funciones', value: 'Valor de la solución', overall: 'Evaluación general' },
+    q: ['¿Entendiste la finalidad de Turistaí al entrar?', '¿La presentación inicial te animó a seguir explorando?', 'En tus palabras, ¿qué problema intenta resolver Turistaí?', '¿Qué partes pudiste explorar?', '¿Pudiste navegar sin ayuda?', '¿Encontraste el contenido que buscabas?', '¿La organización de la información facilitó la navegación?', '¿Cómo valoras el diseño visual?', '¿La información de los lugares fue suficiente para evaluar una visita?', '¿Qué información importante faltó sobre algún lugar?', '¿Qué función que probaste fue la más útil?', '¿Encontraste alguno de estos casos durante la prueba?', '¿Turistaí te ayudó a descubrir lugares o eventos nuevos?', 'Frente a tu búsqueda habitual, ¿Turistaí ofrece alguna ventaja?', '¿Usarías Turistaí antes o durante un viaje?', '¿La recomendarías a alguien que quiera conocer la Serra Catarinense?', 'Del 0 al 10, ¿qué nota darías a la experiencia de prueba?', '¿Qué fue lo mejor de lo que probaste?', 'Si pudiéramos mejorar una sola cosa ahora, ¿cuál sería?'],
+    hints: { tested: 'Selecciona lo que realmente abriste o intentaste usar.', blocker: 'Selecciona todos los casos. Distingue una demostración de un error inesperado.', rating: '0 = muy mala; 10 = excelente.' },
+    placeholders: { problem: 'Descríbelo con tus palabras.', missing: 'Ej.: horario, precio, acceso, contacto. Déjalo vacío si no faltó nada.', positive: '¿Qué funcionó mejor para ti?', improvement: 'Describe la mejora más importante.' },
+    labels: { immediately: 'Sí, inmediatamente', partly: 'Parcialmente', no: 'No', yes: 'Sí', events: 'Agenda de eventos', cities: 'Perfiles municipales', businesses: 'Lugares y negocios', map: 'Mapa', route: 'Itinerario', passport: 'Pasaporte y sellos', none: 'Ninguna', easy: 'Sí, fácilmente', some_difficulty: 'Sí, con alguna dificultad', needed_help: 'Necesité ayuda', unable: 'No pude', much: 'Mucho', reasonable: 'Razonablemente', little: 'Poco', not_at_all: 'Nada', excellent: 'Excelente', good: 'Bueno', regular: 'Regular', bad: 'Malo', very_bad: 'Muy malo', sufficient: 'Sí, suficiente', insufficient: 'Insuficiente', not_tested: 'No lo probé', other: 'Otro', no_issues: 'No encontré problemas', prototype: 'Encontré una función solo demostrativa', bug: 'Encontré un error inesperado', not_found: 'No encontré la función', many: 'Muchas ventajas', some: 'Algunas ventajas', no_difference: 'No noté diferencia', alternatives: 'Prefiero otras herramientas', not_sure: 'Todavía no sé', certainly: 'Con seguridad', probably: 'Probablemente', maybe: 'Tal vez' },
   },
 }
 
-const answered = value => Array.isArray(value) ? value.length > 0 : value !== undefined && value !== ''
-
 export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubmitted }) {
-  const t = text[locale] || text.pt
+  const t = copy[locale] || copy.pt
   const [answers, setAnswers] = useState({})
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState('')
   const completed = questions.filter(question => answered(answers[question.key])).length
-  useEffect(() => { if (!db || !userId) { setStatus('idle'); return }; db.from('mvp_feedback').select('id').eq('user_id', userId).maybeSingle().then(({ data }) => setStatus(data ? 'sent' : 'idle')) }, [db, userId])
+
+  useEffect(() => {
+    if (!db || !userId) { setStatus('idle'); return }
+    let active = true
+    db.from('mvp_feedback').select('id').eq('user_id', userId).maybeSingle().then(({ data, error }) => {
+      if (active) { setStatus(error ? 'idle' : data ? 'sent' : 'idle'); if (error) setMessage(t.error) }
+    })
+    return () => { active = false }
+  }, [db, userId, t.error])
 
   function update(key, value) { setAnswers(current => ({ ...current, [key]: value })) }
   function toggle(key, value) {
     setAnswers(current => {
       const previous = current[key] || []
-      const exclusive = key === 'tested' ? 'none' : null
-      const next = previous.includes(value) ? previous.filter(item => item !== value) : value === exclusive ? [value] : [...previous.filter(item => item !== exclusive), value]
+      const exclusive = key === 'tested' ? ['none'] : key === 'blocker' ? ['no_issues', 'not_tested'] : []
+      const next = previous.includes(value) ? previous.filter(item => item !== value) : exclusive.includes(value) ? [value] : [...previous.filter(item => !exclusive.includes(item)), value]
       return { ...current, [key]: next }
     })
   }
   async function submit(event) {
     event.preventDefault()
     const requiredMissing = questions.some(question => !question.optional && !answered(answers[question.key]))
-    const detailsMissing = (answers.profile === 'other' && !answers.profileOther?.trim()) || (answers.sources?.includes('other') && !answers.sourcesOther?.trim()) || (answers.useful === 'other' && !answers.usefulOther?.trim()) || (answers.issues === 'yes' && !answers.issueDetail?.trim())
+    const detailsMissing = (answers.useful === 'other' && !answers.usefulOther?.trim()) || (blockerNeedsDetail(answers.blocker) && !answers.blockerDetail?.trim())
     if (requiredMissing || detailsMissing) { setMessage(t.missing); return }
     if (!db || !userId) { setMessage(t.error); return }
     setStatus('sending'); setMessage('')
@@ -74,25 +115,22 @@ export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubm
       setStatus('sent')
     } catch { setStatus('idle'); setMessage(t.error) }
   }
-  if (status === 'loading') return <main className="survey-page" role="status">Carregando pesquisa...</main>
+  if (status === 'loading') return <main className="survey-page" role="status">{t.loading}</main>
   if (status === 'sent') return <main className="survey-page survey-complete"><div className="survey-success-icon"><Check size={36} /></div><span className="survey-eyebrow">TURISTAÍ · MVP</span><h1>{t.success}</h1><p>{t.saved}</p><button onClick={onExplore}>{t.explore} <ArrowRight size={18} /></button></main>
 
   function choice(question, value) {
     const selected = question.type === 'multi' ? (answers[question.key] || []).includes(value) : answers[question.key] === value
     return <button type="button" key={value} className={`survey-choice ${selected ? 'selected' : ''}`} onClick={() => question.type === 'multi' ? toggle(question.key, value) : update(question.key, value)} aria-pressed={selected}><span className="survey-control">{selected && <Check size={13} />}</span>{t.labels[value]}</button>
   }
-  function extra(key, placeholder, show, required = false) { return show && <input className="survey-other" value={answers[key] || ''} onChange={event => update(key, event.target.value)} placeholder={placeholder} maxLength={500} required={required} aria-label={placeholder} /> }
-  return <main className="survey-page"><header className="survey-hero"><span className="survey-eyebrow"><ClipboardList size={17} /> {t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div className="survey-progress"><span>{completed}/14 {t.progress}</span><div><b style={{ width: `${completed / 14 * 100}%` }} /></div></div></header><form onSubmit={submit} noValidate>
-    {questions.map((question, index) => <fieldset className="survey-question" key={question.key}><legend>{t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[index] && <p>{t.hints[index]}</p>}
+  function extra(key, prompt, show) { return show && <input className="survey-other" value={answers[key] || ''} onChange={event => update(key, event.target.value)} placeholder={prompt} maxLength={500} aria-label={prompt} /> }
+  return <main className="survey-page"><header className="survey-hero"><span className="survey-eyebrow"><ClipboardList size={17} /> {t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div className="survey-progress"><span>{completed}/{questions.length} {t.progress}</span><div><b style={{ width: `${completed / questions.length * 100}%` }} /></div></div></header><form onSubmit={submit} noValidate>
+    {questions.map((question, index) => <React.Fragment key={question.key}>{sections[index] && <h2 className="survey-section-title">{t.sections[sections[index]]}</h2>}<fieldset className="survey-question"><legend>{index + 1}. {t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[question.key] && <p>{t.hints[question.key]}</p>}
       {question.options && <div className="survey-options">{question.options.map(value => choice(question, value))}</div>}
-      {question.key === 'profile' && extra('profileOther', t.otherPrompt, answers.profile === 'other', true)}
-      {question.key === 'sources' && extra('sourcesOther', t.otherPrompt, answers.sources?.includes('other'), true)}
-      {question.key === 'issues' && extra('issueDetail', t.issuePrompt, answers.issues === 'yes', true)}
-      {question.key === 'information' && extra('informationMissing', t.missingPrompt, answers.information !== undefined && answers.information !== 'sufficient')}
-      {question.key === 'useful' && extra('usefulOther', t.otherPrompt, answers.useful === 'other', true)}
+      {question.type === 'text' && <textarea rows={3} maxLength={500} value={answers[question.key] || ''} onChange={event => update(question.key, event.target.value)} placeholder={t.placeholders[question.key]} aria-label={t.placeholders[question.key]} />}
+      {question.key === 'useful' && extra('usefulOther', t.otherPrompt, answers.useful === 'other')}
+      {question.key === 'blocker' && extra('blockerDetail', t.blockerPrompt, blockerNeedsDetail(answers.blocker))}
       {question.type === 'rating' && <div className="survey-scale survey-rating">{Array.from({ length: 11 }, (_, value) => <button type="button" key={value} className={answers.rating === value ? 'selected' : ''} onClick={() => update('rating', value)} aria-pressed={answers.rating === value}>{value}</button>)}</div>}
-      {question.type === 'text' && <textarea rows={4} maxLength={500} value={answers.improvement || ''} onChange={event => update('improvement', event.target.value)} placeholder={t.changePrompt} aria-label={t.changePrompt} />}
-    </fieldset>)}
+    </fieldset></React.Fragment>)}
     <div className="survey-submit"><p>{t.privacy}</p>{message && <p className="survey-error" role="alert">{message}</p>}<button disabled={status === 'sending'}>{status === 'sending' ? t.sending : t.send} <ArrowRight size={18} /></button></div>
   </form></main>
 }
