@@ -1,0 +1,153 @@
+.regional-page,.passport-page{background:#f8f7f2;color:#203331;min-height:70vh}
+.regional-kicker{color:#bf6244;font-size:11px;font-weight:800;letter-spacing:.17em}
+.regional-primary,.regional-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid #d76642;background:#d76642;color:#fff;font-size:13px;font-weight:800}
+.regional-secondary{border-color:#bccdc2;background:transparent;color:#174d4a}
+.regional-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;max-width:1320px;margin:auto;padding:60px 46px 72px}
+.regional-hero h1,.passport-hero h1{max-width:650px;margin:14px 0 16px;font-size:clamp(45px,5vw,68px);line-height:1.08;letter-spacing:-.055em}
+.regional-hero p,.passport-hero p{max-width:600px;color:#67796f;font-size:16px;line-height:1.6}
+.regional-hero>div:first-child>div:last-child,.passport-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.regional-hero-art{position:relative;height:360px;background:#c9d3c9}
+.regional-hero-art:before{content:'';position:absolute;z-index:1;top:-14px;right:-14px;bottom:14px;left:14px;border:1px solid #a8b9ac;pointer-events:none}
+.regional-hero-art img{width:100%;height:100%;object-fit:cover}
+.regional-hero-art span{position:absolute;bottom:18px;left:20px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.15em;text-shadow:0 1px 8px #000}
+.regional-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#315c56;padding:0 max(46px,calc((100vw - 1228px)/2))}
+.regional-pillars article{min-width:0;padding:28px 30px;background:#174d4a;color:#fff}
+.regional-pillars svg{color:#e5a586}
+.regional-pillars strong{display:block;margin-top:13px;font-size:16px}
+.regional-pillars p{margin:7px 0 0;color:#c5d7d0;font-size:12px;line-height:1.5}
+.regional-content{max-width:1320px;margin:auto;padding:65px 46px 80px}
+.regional-section-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.regional-section-top h2,.passport-section-heading h2{margin:9px 0 0;font-size:37px;line-height:1.14;letter-spacing:-.045em}
+.regional-publication{display:flex;gap:8px}
+.regional-publication button{display:flex;align-items:center;gap:6px;min-height:39px;padding:0 11px;border:1px solid #d5ddd4;background:#fff;color:#174d4a;font-size:12px;font-weight:800}
+.regional-controls{display:flex;align-items:center;gap:13px;border-top:1px solid #dce4dc;border-bottom:1px solid #dce4dc;padding:13px 0}
+.regional-tabs{display:flex;gap:5px;margin-right:auto}
+.regional-tabs button{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border:0;background:transparent;color:#667970;font-size:12px;font-weight:800}
+.regional-tabs button.active{background:#174d4a;color:#fff}
+.regional-search{display:flex;align-items:center;gap:8px;width:210px;padding:0 10px;min-height:42px;border:1px solid #dce4dc;background:#fff;color:#52756d}
+.regional-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:12px}
+.regional-city-filter{position:relative;display:flex;align-items:center;gap:7px;color:#667970;font-size:11px;font-weight:800}
+.regional-city-filter select{appearance:none;min-height:42px;max-width:175px;padding:0 30px 0 10px;border:1px solid #dce4dc;background:#fff;color:#174d4a;font-size:12px;font-weight:700}
+.regional-city-filter svg{position:absolute;right:10px;pointer-events:none}
+.regional-context{margin:22px 0;color:#6c7e74;font-size:13px}
+.regional-event-grid,.regional-business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.regional-event-card,.regional-business-card{display:grid;grid-template-columns:66px 1fr;gap:20px;padding:22px;border:1px solid #dce4dc;background:#fff}
+.regional-event-mark{display:grid;place-items:center;width:60px;height:60px;background:#e7ede7;color:#174d4a}
+.regional-event-card span:not(.regional-event-mark),.regional-business-card span{color:#bd6244;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.regional-event-card h3,.regional-business-card h3{margin:7px 0 8px;font-size:23px;line-height:1.2}
+.regional-event-card p,.regional-business-card p{min-height:55px;margin:0;color:#65766d;font-size:13px;line-height:1.5}
+.regional-event-card small,.regional-business-card small{display:block;margin:12px 0;color:#7d887e;font-size:11px}
+.regional-event-card button,.regional-business-card button,.regional-dialog-row{display:flex;align-items:center;gap:6px;padding:0;border:0;background:transparent;color:#174d4a;font-size:12px;font-weight:800}
+.regional-business-card{grid-template-columns:115px 1fr}
+.regional-business-photo{display:grid;place-items:center;width:115px;height:115px;background:#e6ece5;color:#174d4a}
+.regional-business-photo img{width:100%;height:100%;object-fit:cover}
+.regional-business-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.regional-city-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.regional-city-card{min-width:0;padding:0 0 18px;border:1px solid #dce4dc;background:#fff;text-align:left;color:#203331}
+.regional-city-card>div{height:160px;background:#e2e8df}
+.regional-city-card img{width:100%;height:100%;object-fit:cover}
+.regional-city-card>span,.regional-city-card h3,.regional-city-card p,.regional-city-card small{margin-left:15px;margin-right:15px}
+.regional-city-card>span{display:block;margin-top:16px;color:#bd6244;font-size:9px;font-weight:800;letter-spacing:.12em}
+.regional-city-card h3{margin-top:7px;margin-bottom:4px;font-size:20px}
+.regional-city-card p{min-height:42px;margin-top:0;color:#67786e;font-size:12px;line-height:1.4}
+.regional-city-card small{display:flex;align-items:center;gap:5px;color:#174d4a;font-size:11px;font-weight:800}
+.regional-empty{padding:40px;border:1px dashed #bdcbbf;color:#6a7b70;text-align:center}
+.regional-notice,.passport-message{padding:12px 14px;background:#e7eee6;color:#174d4a;font-size:12px;font-weight:700}
+.regional-insights{max-width:1228px;margin:0 auto 85px;padding:22px;border:1px solid #dce4dc;background:#edf1e9}
+.regional-insights>div:first-child{display:flex;align-items:center;gap:12px}
+.regional-insights strong,.regional-insights small{display:block}
+.regional-insights small{margin-top:4px;color:#6f8075;font-size:11px}
+.regional-insights>button{display:flex;align-items:center;gap:5px;margin:16px 0 0;padding:0;border:0;background:none;color:#174d4a;font-size:12px;font-weight:800}
+.regional-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.regional-metrics article{padding:16px;background:#fff}
+.regional-metrics b{display:block;font-size:28px;color:#d76642}
+.regional-metrics span{font-size:11px;color:#607269}
+.regional-overlay,.passport-camera-overlay{position:fixed;z-index:80;inset:0;display:flex;justify-content:flex-end;background:#102d2bc2}
+.regional-dialog{position:relative;width:min(580px,100%);height:100%;overflow:auto;background:#fbfaf6}
+.regional-dialog-close{position:fixed;z-index:2;top:17px;right:18px;display:grid;place-items:center;width:39px;height:39px;border:0;background:#fff;color:#174d4a;box-shadow:0 4px 15px #102d2b30}
+.regional-dialog-photo{height:235px;background:#c9d4c6}
+.regional-dialog-photo img{width:100%;height:100%;object-fit:cover}
+.regional-dialog-body{padding:28px 30px 45px}
+.regional-dialog-body h2{margin:11px 0;font-size:36px;letter-spacing:-.04em}
+.regional-dialog-body>p{color:#65766c;line-height:1.6}
+.regional-dialog-body h3{margin:26px 0 12px;font-size:18px}
+.regional-dialog-counts{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.regional-dialog-counts span{padding:8px 10px;background:#e8eee6;color:#174d4a;font-size:11px;font-weight:800}
+.regional-dialog-row{justify-content:space-between;width:100%;padding:13px 0;border-bottom:1px solid #dce4dc;text-align:left;font-size:13px}
+.regional-admin-demo,.partner-demo{margin-top:28px;padding:17px;border:1px solid #dce4dc;background:#f2f4ed}
+.regional-admin-demo summary,.partner-demo summary{cursor:pointer;color:#174d4a;font-size:12px;font-weight:800}
+.regional-admin-demo form,.regional-form{display:grid;gap:12px;margin-top:15px}
+.regional-admin-demo label,.regional-form label,.partner-demo label{display:grid;gap:6px;color:#4d6659;font-size:11px;font-weight:800}
+.regional-admin-demo textarea,.regional-form textarea,.regional-form input,.regional-form select,.partner-demo select{width:100%;min-height:42px;padding:10px;border:1px solid #cdd9ce;background:#fff;color:#203331;outline-color:#174d4a}
+.regional-admin-demo textarea,.regional-form textarea{min-height:92px;resize:vertical}
+.regional-admin-demo form button{justify-self:start;padding:10px 14px;border:0;background:#174d4a;color:#fff;font-size:12px;font-weight:800}
+.regional-admin-demo small{display:block;margin-top:10px;color:#7c8a80;font-size:11px;line-height:1.4}
+.regional-dialog-event{padding-top:70px}
+.regional-event-status{display:flex;align-items:center;gap:7px;margin:18px 0;padding:10px;background:#edf1e9;color:#476659;font-size:12px}
+.regional-dialog-event>.regional-primary{margin-top:28px}
+.regional-form-dialog .regional-dialog-body{padding-top:70px}
+.regional-form .regional-primary{justify-self:start}
+.passport-page{padding-bottom:70px}
+.passport-hero{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;max-width:1320px;margin:auto;padding:70px 46px 52px}
+.passport-progress{align-self:center;min-width:0;padding:28px;background:#174d4a;color:#fff}
+.passport-progress>span{color:#e7b093;font-size:11px;font-weight:800;letter-spacing:.14em}
+.passport-progress>strong{display:block;margin:10px 0 0;font-size:75px;line-height:1}
+.passport-progress>small{color:#dce7df;font-size:13px}
+.passport-progress>div{height:8px;margin-top:22px;background:#54766e}
+.passport-progress>div b{display:block;height:100%;background:#d76642}
+.passport-progress p{margin:10px 0 0;color:#d0e0d7;font-size:11px}
+.passport-checkin,.passport-challenge,.passport-section,.partner-demo{max-width:1228px;margin-left:auto;margin-right:auto}
+.passport-checkin{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:25px 28px;border:1px solid #d7e1d6;background:#fff}
+.passport-checkin>div:first-child{display:flex;align-items:start;gap:15px}
+.passport-checkin>div:first-child>svg{color:#d76642;flex:none}
+.passport-checkin h2{margin:0 0 7px;font-size:23px}
+.passport-checkin p{margin:0;color:#65786c;font-size:13px;line-height:1.5}
+.passport-checkin form label{display:block;margin-bottom:7px;color:#526f61;font-size:11px;font-weight:800}
+.passport-checkin form>div{display:flex;gap:7px}
+.passport-checkin input{min-width:0;flex:1;padding:0 12px;border:1px solid #d5e0d5;background:#fbfcf9;font-size:13px}
+.passport-checkin form button{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border:0;background:#174d4a;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+.passport-checkin form button:disabled{opacity:.45;cursor:not-allowed}
+.passport-message{grid-column:1/-1;margin:0}
+.passport-challenge{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:23px;padding:28px;background:#e8eee6}
+.passport-challenge h2{margin:8px 0;font-size:30px;letter-spacing:-.04em}
+.passport-challenge p{max-width:560px;color:#65776c;font-size:13px;line-height:1.55}
+.passport-challenge button{display:flex;align-items:center;gap:5px;padding:0;border:0;background:none;color:#174d4a;font-size:12px;font-weight:800}
+.challenge-cities{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;align-content:center}
+.challenge-cities span{display:flex;align-items:center;gap:6px;min-height:43px;padding:0 10px;border:1px solid #cbd9cb;color:#69786c;font-size:11px;font-weight:800}
+.challenge-cities span.done{border-color:#174d4a;background:#174d4a;color:#fff}
+.passport-section{margin-top:56px}
+.passport-section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+.passport-section-heading p{margin:7px 0 0;color:#718077;font-size:13px}
+.passport-section-heading>span{color:#829188;font-size:13px;font-weight:800}
+.passport-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.passport-card{min-width:0;display:grid;justify-items:center;padding:20px 14px;border:1px solid #dce4db;background:#fff;text-align:center}
+.passport-card>div:last-child>span{display:block;margin-top:15px;color:#b96346;font-size:9px;font-weight:800;letter-spacing:.13em}
+.passport-card h3{margin:7px 0 4px;font-size:16px;line-height:1.25}
+.passport-card p{min-height:32px;margin:0;color:#76837a;font-size:11px;line-height:1.4}
+.passport-card button{display:flex;align-items:center;gap:4px;margin:12px auto 0;padding:0;border:0;background:none;color:#174d4a;font-size:11px;font-weight:800}
+.passport-stamp{display:grid;place-items:center;width:118px;height:118px;clip-path:polygon(50% 0%,62% 6%,75% 3%,83% 13%,96% 17%,94% 31%,100% 43%,94% 56%,96% 70%,84% 77%,76% 91%,62% 90%,50% 100%,38% 90%,24% 91%,16% 77%,4% 70%,6% 56%,0 43%,6% 31%,4% 17%,17% 13%,25% 3%,38% 6%);background:var(--stamp-color);color:#fff}
+.passport-stamp.locked{filter:grayscale(1);opacity:.35}
+.passport-stamp-ring{display:grid;place-content:center;width:88px;height:88px;border:2px dashed #ffffffa8;border-radius:50%}
+.passport-stamp-ring b{font-family:Georgia,serif;font-size:34px;font-weight:500;line-height:1}
+.passport-stamp-ring small{margin-top:6px;font-size:7px;font-weight:800;letter-spacing:.15em}
+.partner-demo{margin-top:48px;margin-bottom:30px;background:#fff}
+.partner-demo-content{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:start;margin-top:18px}
+.partner-demo-content p{max-width:620px;color:#67796e;font-size:12px;line-height:1.5}
+.partner-demo-content code{display:block;overflow-wrap:anywhere;padding:10px;background:#e8eee6;color:#174d4a;font-size:12px}
+.partner-demo-content img{width:200px;height:200px}
+.passport-camera-overlay{justify-content:center;align-items:center;padding:15px}
+.passport-camera-dialog{width:min(470px,100%);padding:18px;background:#fff}
+.passport-camera-dialog>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.passport-camera-dialog>div button{border:0;background:none;color:#174d4a}
+.passport-camera-dialog video{display:block;width:100%;height:340px;object-fit:cover;background:#182e2a}
+.passport-camera-dialog p{font-size:12px;color:#66796e}
+@media(max-width:1050px){.regional-hero,.regional-content,.passport-hero{padding-left:26px;padding-right:26px}.regional-pillars{padding-left:26px;padding-right:26px}.regional-insights,.passport-checkin,.passport-challenge,.passport-section,.partner-demo{margin-left:26px;margin-right:26px}.regional-city-grid,.passport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-controls{flex-wrap:wrap}.regional-tabs{width:100%}.regional-search{flex:1}.regional-city-filter select{max-width:230px}}
+@media(max-width:760px){.regional-hero,.passport-hero{display:block;padding:38px 20px}.regional-hero h1,.passport-hero h1{font-size:42px}.regional-hero p,.passport-hero p{font-size:14px}.regional-hero-art{height:230px;margin-top:42px}.regional-hero-art:before{right:-7px}.regional-pillars{grid-template-columns:1fr;padding:0 20px}.regional-pillars article{display:grid;grid-template-columns:30px 1fr;gap:0 12px;padding:16px}.regional-pillars strong{margin:0}.regional-pillars p{grid-column:2}.regional-content{padding:44px 20px 60px}.regional-section-top{display:block}.regional-section-top h2,.passport-section-heading h2{font-size:31px}.regional-publication{margin-top:18px}.regional-publication button{flex:1;justify-content:center;font-size:11px}.regional-event-grid,.regional-business-grid{grid-template-columns:1fr}.regional-event-card{grid-template-columns:49px 1fr;padding:16px;gap:12px}.regional-event-mark{width:47px;height:47px}.regional-event-card h3{font-size:20px}.regional-event-card p{min-height:0}.regional-insights,.passport-checkin,.passport-challenge,.passport-section,.partner-demo{margin-left:20px;margin-right:20px}.regional-dialog{width:100%}.passport-hero{padding-bottom:26px}.passport-progress{margin-top:30px}.passport-checkin,.passport-challenge{grid-template-columns:1fr;gap:18px;padding:19px}.passport-section{margin-top:42px}.passport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.passport-card{padding:16px 8px}.passport-stamp{width:96px;height:96px}.passport-stamp-ring{width:71px;height:71px}.passport-stamp-ring b{font-size:27px}.partner-demo-content{grid-template-columns:1fr}.partner-demo-content img{justify-self:center}}
+@media(max-width:520px){.regional-controls{gap:9px}.regional-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.regional-tabs button{justify-content:center;padding:0 4px;font-size:11px}.regional-search{width:100%;flex-basis:100%}.regional-city-filter{width:100%;justify-content:space-between}.regional-city-filter select{max-width:none;flex:1}.regional-city-grid{grid-template-columns:1fr 1fr;gap:10px}.regional-city-card>div{height:110px}.regional-city-card h3{font-size:16px}.regional-city-card p{min-height:52px;font-size:11px}.regional-business-card{grid-template-columns:75px 1fr;padding:14px;gap:11px}.regional-business-photo{width:75px;height:90px}.regional-business-card h3{font-size:17px}.regional-business-card p{font-size:11px}.regional-metrics{grid-template-columns:1fr}.regional-dialog-body{padding:24px 20px 40px}.passport-hero-actions>*{width:100%}.passport-checkin form>div{display:grid}.passport-checkin input{min-height:44px}.passport-checkin form button{justify-content:center}.challenge-cities{grid-template-columns:1fr 1fr}.challenge-cities span{font-size:10px}.passport-card h3{font-size:14px}.passport-card p{font-size:10px}}
+.regional-home-teaser{display:flex;justify-content:space-between;align-items:center;gap:30px;max-width:1228px;margin:38px auto 90px;padding:36px 42px;background:#e8ede5;color:#1d3934}
+.regional-home-teaser h2{margin:8px 0;font-size:32px;letter-spacing:-.04em}
+.regional-home-teaser p{max-width:600px;margin:0;color:#65776c;font-size:14px;line-height:1.5}
+.regional-home-teaser>div:last-child{display:flex;gap:9px;flex-shrink:0}
+.regional-home-teaser button{display:flex;align-items:center;gap:8px;padding:13px 16px;border:1px solid #174d4a;background:#174d4a;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.regional-home-teaser button+button{background:transparent;color:#174d4a}
+@media(max-width:760px){.regional-home-teaser{display:block;margin:20px 20px 70px;padding:25px 20px}.regional-home-teaser h2{font-size:27px}.regional-home-teaser>div:last-child{flex-wrap:wrap;margin-top:20px}.regional-home-teaser button{flex:1;justify-content:center;white-space:nowrap}}
