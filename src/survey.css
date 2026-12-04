@@ -104,3 +104,16 @@
 .feedback-response .feedback-answers{padding:0 20px 18px}
 .feedback-empty{padding:25px;background:#fff}
 @media(max-width:700px){.feedback-dashboard{padding:32px 18px 90px}.feedback-metrics{grid-template-columns:1fr 1fr}.feedback-metrics>div:last-child{grid-column:span 2}.feedback-own-response{padding:18px}}
+@media(max-width:700px){
+  .survey-page{padding:18px 12px 104px}
+  .survey-hero{padding:24px 18px}
+  .survey-hero h1{font-size:clamp(32px,9vw,42px)}
+  .survey-page form{padding:0 18px 28px}
+  .survey-options{display:grid;grid-template-columns:1fr;gap:8px}
+  .survey-choice{width:100%;min-height:48px;padding:11px 13px;font-size:14px;line-height:1.35}
+  .survey-rating{gap:7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .survey-rating button{height:48px}
+  .survey-rating button:last-child{grid-column:auto}
+  .survey-submit>button{width:100%}
+  .account-stats button{min-height:44px;margin-top:12px}
+}
