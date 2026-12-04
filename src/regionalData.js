@@ -3,6 +3,20 @@ export const municipalities = [
   { id: 'urubici', name: 'Urubici', identity: 'Cachoeiras, montanhas e trilhas', photo: '/images/avencal-wide.jpg', color: '#527b6b', coordinates: [-28.015, -49.592] },
   { id: 'sao-joaquim', name: 'São Joaquim', identity: 'Vinhedos de altitude e frio da serra', photo: '/images/villa-francioni.jpg', color: '#9c6a62', coordinates: [-28.294, -49.932] },
   { id: 'bom-jardim', name: 'Bom Jardim da Serra', identity: 'Cânions e Serra do Rio do Rastro', photo: '/images/serra-do-rio-do-rastro.jpg', color: '#9b794f', coordinates: [-28.336, -49.629] },
+  { id: 'anita-garibaldi', name: 'Anita Garibaldi', identity: 'Município da Serra Catarinense' },
+  { id: 'bocaina-do-sul', name: 'Bocaina do Sul', identity: 'Município da Serra Catarinense' },
+  { id: 'bom-retiro', name: 'Bom Retiro', identity: 'Município da Serra Catarinense' },
+  { id: 'campo-belo-do-sul', name: 'Campo Belo do Sul', identity: 'Município da Serra Catarinense' },
+  { id: 'capao-alto', name: 'Capão Alto', identity: 'Município da Serra Catarinense' },
+  { id: 'cerro-negro', name: 'Cerro Negro', identity: 'Município da Serra Catarinense' },
+  { id: 'correia-pinto', name: 'Correia Pinto', identity: 'Município da Serra Catarinense' },
+  { id: 'otacilio-costa', name: 'Otacílio Costa', identity: 'Município da Serra Catarinense' },
+  { id: 'painel', name: 'Painel', identity: 'Município da Serra Catarinense' },
+  { id: 'palmeira', name: 'Palmeira', identity: 'Município da Serra Catarinense' },
+  { id: 'ponte-alta', name: 'Ponte Alta', identity: 'Município da Serra Catarinense' },
+  { id: 'rio-rufino', name: 'Rio Rufino', identity: 'Município da Serra Catarinense' },
+  { id: 'sao-jose-do-cerrito', name: 'São José do Cerrito', identity: 'Município da Serra Catarinense' },
+  { id: 'urupema', name: 'Urupema', identity: 'Município da Serra Catarinense' },
 ]
 
 export const regionalEvents = [

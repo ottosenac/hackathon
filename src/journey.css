@@ -14,6 +14,11 @@
 .route-field>label,.route-label{display:block;margin-bottom:10px;color:#243f38;font-size:14px;font-weight:800}
 .route-field>select{display:block;width:100%;min-height:49px;padding:0 14px;border:1px solid #cedbd0;border-radius:0;background:#fafbf7;color:#203b36;font-size:14px;outline-color:#174d4a}
 .route-field>small{display:block;margin-top:7px;color:#79897e;font-size:11px}
+.route-field>input,.route-date-fields input{display:block;width:100%;min-height:49px;padding:0 14px;border:1px solid #cedbd0;border-radius:0;background:#fafbf7;color:#203b36;font:inherit;font-size:14px}
+.route-date-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.route-date-fields label{display:block;color:#243f38;font-size:13px;font-weight:800}
+.route-date-fields input{margin-top:9px}
+.route-duration{margin:0;padding:13px 14px;background:#e9f0e8;color:#174d4a;font-weight:800}
 .route-choice-grid{display:grid;gap:8px}
 .route-days{grid-template-columns:repeat(3,minmax(0,1fr))}
 .route-choice-grid button{min-width:0;border:1px solid #d4dfd4;border-radius:0;background:#f9faf6;color:#29433b;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
@@ -58,3 +63,4 @@
 @media(max-width:920px){.route-layout{grid-template-columns:1fr}.route-result{position:static;min-height:0}.route-hero{align-items:start}.route-intents button{min-height:76px}}
 @media(max-width:760px){.route-hero{display:block;margin-bottom:24px}.route-hero h1{font-size:39px}.route-hero p{font-size:13px}.route-compare-trigger{width:100%;margin-top:19px}.route-form,.route-result{padding:21px}.route-result{scroll-margin-top:16px}}
 @media(max-width:500px){.route-hero h1{font-size:35px}.route-form,.route-result{padding:18px}.route-intents{grid-template-columns:1fr}.route-intents button{min-height:59px}.route-stop{grid-template-columns:22px 56px minmax(0,1fr) 24px 22px;gap:6px}.route-stop img{width:56px;height:56px}.route-stop strong{font-size:12px}.route-stop small{font-size:9px}.route-stop>div>span{font-size:10px}.route-placeholder{min-height:250px;padding:22px}}
+@media(max-width:500px){.route-date-fields{grid-template-columns:1fr}}

@@ -25,7 +25,7 @@ const questions = [
 ]
 
 // Keep every historical question here so older answers remain readable.
-const activeKeys = new Set(['purpose', 'tested', 'navigation', 'found', 'information', 'useful', 'blocker', 'reuse', 'rating', 'improvement'])
+const activeKeys = new Set(['purpose', 'tested', 'navigation', 'found', 'information', 'useful', 'blocker', 'discovery', 'reuse', 'rating', 'improvement'])
 const activeQuestions = questions.filter(question => activeKeys.has(question.key))
 const sections = { 0: 'first', 3: 'navigation', 8: 'features', 12: 'value', 16: 'overall' }
 const blockerNeedsDetail = values => values?.some(value => ['prototype', 'bug', 'not_found'].includes(value))
@@ -142,7 +142,7 @@ export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubm
   }
   function extra(key, prompt, show) { return show && <input className="survey-other" value={answers[key] || ''} onChange={event => update(key, event.target.value)} placeholder={prompt} maxLength={500} aria-label={prompt} /> }
   return <main className="survey-page"><header className="survey-hero"><span className="survey-eyebrow"><ClipboardList size={17} /> {t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div className="survey-progress"><span>{completed}/{activeQuestions.length} {t.progress}</span><div><b style={{ width: `${completed / activeQuestions.length * 100}%` }} /></div></div></header><form onSubmit={submit} noValidate>
-    {activeQuestions.map((question, activeIndex) => { const index = questions.indexOf(question); return <React.Fragment key={question.key}>{activeIndex === 0 && <h2 className="survey-section-title">{t.sections.first}</h2>}{activeIndex === 4 && <h2 className="survey-section-title">{t.sections.features}</h2>}{activeIndex === 7 && <h2 className="survey-section-title">{t.sections.overall}</h2>}<fieldset className="survey-question"><legend>{activeIndex + 1}. {t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[question.key] && <p>{t.hints[question.key]}</p>}
+    {activeQuestions.map((question, activeIndex) => { const index = questions.indexOf(question); return <React.Fragment key={question.key}>{activeIndex === 0 && <h2 className="survey-section-title">{t.sections.first}</h2>}{activeIndex === 4 && <h2 className="survey-section-title">{t.sections.features}</h2>}{activeIndex === 7 && <h2 className="survey-section-title">{t.sections.value}</h2>}{activeIndex === 9 && <h2 className="survey-section-title">{t.sections.overall}</h2>}<fieldset className="survey-question"><legend>{activeIndex + 1}. {t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[question.key] && <p>{t.hints[question.key]}</p>}
       {question.options && <div className="survey-options">{question.options.map(value => choice(question, value))}</div>}
       {question.type === 'text' && <textarea rows={3} maxLength={500} value={answers[question.key] || ''} onChange={event => update(question.key, event.target.value)} placeholder={t.placeholders[question.key]} aria-label={t.placeholders[question.key]} />}
       {question.key === 'useful' && extra('usefulOther', t.otherPrompt, answers.useful === 'other')}

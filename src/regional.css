@@ -44,7 +44,7 @@
 .regional-business-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .regional-city-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .regional-city-card{min-width:0;padding:0 0 18px;border:1px solid #dce4dc;background:#fff;text-align:left;color:#203331}
-.regional-city-card>div{height:160px;background:#e2e8df}
+.regional-city-card>div{display:grid;place-items:center;height:160px;background:#e2e8df;color:#779486}
 .regional-city-card img{width:100%;height:100%;object-fit:cover}
 .regional-city-card>span,.regional-city-card h3,.regional-city-card p,.regional-city-card small{margin-left:15px;margin-right:15px}
 .regional-city-card>span{display:block;margin-top:16px;color:#bd6244;font-size:9px;font-weight:800;letter-spacing:.12em}
@@ -65,7 +65,7 @@
 .regional-overlay,.passport-camera-overlay{position:fixed;z-index:80;inset:0;display:flex;justify-content:flex-end;background:#102d2bc2}
 .regional-dialog{position:relative;width:min(580px,100%);height:100%;overflow:auto;background:#fbfaf6}
 .regional-dialog-close{position:fixed;z-index:2;top:17px;right:18px;display:grid;place-items:center;width:39px;height:39px;border:0;background:#fff;color:#174d4a;box-shadow:0 4px 15px #102d2b30}
-.regional-dialog-photo{height:235px;background:#c9d4c6}
+.regional-dialog-photo{display:grid;place-items:center;height:235px;background:#c9d4c6;color:#668877}
 .regional-dialog-photo img{width:100%;height:100%;object-fit:cover}
 .regional-dialog-body{padding:28px 30px 45px}
 .regional-dialog-body h2{margin:11px 0;font-size:36px;letter-spacing:-.04em}
