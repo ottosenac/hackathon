@@ -79,3 +79,28 @@
 .account-error{color:#a3422c;font-size:12px;font-weight:800}
 @media(max-width:850px){.account-entry{grid-template-columns:1fr;gap:25px}.account-intro{padding-top:0}.account-layout{grid-template-columns:1fr}}
 @media(max-width:700px){.account-page{padding:38px 20px 90px}.account-header>button{position:static;margin-top:16px}.account-test{align-items:flex-start;flex-wrap:wrap}.account-test button{margin-left:40px}.account-form form{padding:23px}}
+.feedback-own-response{max-width:750px;margin:38px auto 0;padding:26px;background:#fff;border:1px solid #dce4db;text-align:left}
+.feedback-own-response h2{margin:0 0 16px;font-size:22px}
+.feedback-answers{margin:0}
+.feedback-answers>div{padding:13px 0;border-top:1px solid #e6ebe5}
+.feedback-answers dt{font-size:14px;font-weight:750;color:#174d4a}
+.feedback-answers dd{margin:5px 0 0;color:#354e45;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.feedback-dashboard{max-width:1050px;min-height:70vh;margin:0 auto;padding:64px 28px 100px;color:#1d3934}
+.feedback-dashboard h1{margin:12px 0;font-size:clamp(32px,4vw,48px);line-height:1.1}
+.feedback-dashboard>p{max-width:700px;color:#607369;line-height:1.55}
+.feedback-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0}
+.feedback-metrics>div{padding:20px;background:#e9eee6}
+.feedback-metrics strong{display:block;font-size:32px;color:#174d4a}
+.feedback-metrics span{font-size:14px;color:#53675b}
+.feedback-toolbar{display:flex;align-items:center;gap:12px;margin:24px 0 14px}
+.feedback-toolbar label{font-weight:750}
+.feedback-toolbar select{min-height:42px;padding:8px 14px;border:1px solid #bfcfc2;background:#fff;color:#174d4a;font:inherit}
+.feedback-response{margin:10px 0;border:1px solid #dce4db;background:#fff}
+.feedback-response summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;cursor:pointer;list-style:none}
+.feedback-response summary::-webkit-details-marker{display:none}
+.feedback-response summary span{font-weight:750}
+.feedback-response summary small{display:block;margin-top:5px;color:#6c8175;font-size:13px;font-weight:400}
+.feedback-response summary strong{color:#c65f3e;white-space:nowrap}
+.feedback-response .feedback-answers{padding:0 20px 18px}
+.feedback-empty{padding:25px;background:#fff}
+@media(max-width:700px){.feedback-dashboard{padding:32px 18px 90px}.feedback-metrics{grid-template-columns:1fr 1fr}.feedback-metrics>div:last-child{grid-column:span 2}.feedback-own-response{padding:18px}}

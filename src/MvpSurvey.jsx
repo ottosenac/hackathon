@@ -21,16 +21,19 @@ const questions = [
   { key: 'recommend', type: 'single', options: ['yes', 'maybe', 'no'] },
   { key: 'rating', type: 'rating' },
   { key: 'positive', type: 'text' },
-  { key: 'improvement', type: 'text' },
+  { key: 'improvement', type: 'text', optional: true },
 ]
 
+// Keep every historical question here so older answers remain readable.
+const activeKeys = new Set(['purpose', 'tested', 'navigation', 'found', 'information', 'useful', 'blocker', 'reuse', 'rating', 'improvement'])
+const activeQuestions = questions.filter(question => activeKeys.has(question.key))
 const sections = { 0: 'first', 3: 'navigation', 8: 'features', 12: 'value', 16: 'overall' }
 const blockerNeedsDetail = values => values?.some(value => ['prototype', 'bug', 'not_found'].includes(value))
 const answered = value => Array.isArray(value) ? value.length > 0 : value !== undefined && String(value).trim() !== ''
 
 const copy = {
   pt: {
-    eyebrow: 'TESTE DO MVP', title: 'Como foi usar o Turistaí?', intro: 'Explore o app como se planejasse um passeio pela Serra Catarinense. Depois, responda com base no que conseguiu testar. Alguns recursos ainda são demonstrativos; conte quando encontrar uma demonstração ou um erro.', progress: 'perguntas respondidas', optional: 'opcional', otherPrompt: 'Qual recurso?', blockerPrompt: 'Qual recurso você tentou usar e o que aconteceu?', missing: 'Responda às perguntas obrigatórias e detalhe as opções selecionadas.', error: 'Não foi possível salvar. Confira sua conexão e tente novamente.', sending: 'Enviando...', send: 'Enviar avaliação', privacy: 'Sua resposta fica vinculada ao perfil de teste para que o Serra InsightHub possa analisar o MVP. Não pedimos seu nome, telefone ou e-mail.', success: 'Obrigado por testar!', saved: 'Sua resposta foi registrada e ajudará a melhorar o Turistaí.', explore: 'Continuar explorando', loading: 'Carregando pesquisa...',
+    eyebrow: 'TESTE DO MVP', title: 'Como foi usar o Turistaí?', intro: 'Escolha as opções que combinam com o que você testou. A sugestão escrita é opcional.', progress: 'perguntas respondidas', optional: 'opcional', otherPrompt: 'Qual recurso? (opcional)', blockerPrompt: 'Conte o que aconteceu (opcional)', missing: 'Responda às perguntas obrigatórias.', error: 'Não foi possível salvar. Confira sua conexão e tente novamente.', sending: 'Enviando...', send: 'Enviar avaliação', privacy: 'Sua resposta fica vinculada ao perfil de teste para que o Serra InsightHub possa analisar o MVP. Não pedimos seu nome, telefone ou e-mail.', success: 'Obrigado por testar!', saved: 'Sua resposta foi registrada e ajudará a melhorar o Turistaí.', explore: 'Continuar explorando', loading: 'Carregando pesquisa...',
     sections: { first: 'Primeira impressão', navigation: 'Navegação', features: 'Informações e funcionalidades', value: 'Valor da solução', overall: 'Avaliação geral' },
     q: [
       'Ao acessar o Turistaí, você entendeu a finalidade da plataforma?',
@@ -75,18 +78,33 @@ const copy = {
   },
 }
 
+export { questions, copy, activeQuestions }
+
+export function FeedbackAnswers({ answers = {}, locale = 'pt' }) {
+  const t = copy[locale] || copy.pt
+  const keys = [...questions.map(question => question.key), ...Object.keys(answers).filter(key => !questions.some(question => question.key === key))]
+  return <dl className="feedback-answers">{keys.filter(key => answered(answers[key]) && !['usefulOther', 'blockerDetail'].includes(key)).map(key => {
+    const index = questions.findIndex(question => question.key === key)
+    const raw = answers[key]
+    const values = Array.isArray(raw) ? raw : [raw]
+    const detail = key === 'useful' ? answers.usefulOther : key === 'blocker' ? answers.blockerDetail : null
+    return <div key={key}><dt>{index >= 0 ? t.q[index] : key}</dt><dd>{values.map(value => t.labels[value] || String(value)).join(', ')}{detail ? ` — ${detail}` : ''}</dd></div>
+  })}</dl>
+}
+
 export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubmitted }) {
   const t = copy[locale] || copy.pt
   const [answers, setAnswers] = useState({})
   const [status, setStatus] = useState('loading')
   const [message, setMessage] = useState('')
-  const completed = questions.filter(question => answered(answers[question.key])).length
+  const [savedResponse, setSavedResponse] = useState(null)
+  const completed = activeQuestions.filter(question => answered(answers[question.key])).length
 
   useEffect(() => {
     if (!db || !userId) { setStatus('idle'); return }
     let active = true
-    db.from('mvp_feedback').select('id').eq('user_id', userId).maybeSingle().then(({ data, error }) => {
-      if (active) { setStatus(error ? 'idle' : data ? 'sent' : 'idle'); if (error) setMessage(t.error) }
+    db.from('mvp_feedback').select('id, created_at, locale, answers').eq('user_id', userId).maybeSingle().then(({ data, error }) => {
+      if (active) { setSavedResponse(data || null); setStatus(error ? 'idle' : data ? 'sent' : 'idle'); if (error) setMessage(t.error) }
     })
     return () => { active = false }
   }, [db, userId, t.error])
@@ -102,9 +120,8 @@ export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubm
   }
   async function submit(event) {
     event.preventDefault()
-    const requiredMissing = questions.some(question => !question.optional && !answered(answers[question.key]))
-    const detailsMissing = (answers.useful === 'other' && !answers.usefulOther?.trim()) || (blockerNeedsDetail(answers.blocker) && !answers.blockerDetail?.trim())
-    if (requiredMissing || detailsMissing) { setMessage(t.missing); return }
+    const requiredMissing = activeQuestions.some(question => !question.optional && !answered(answers[question.key]))
+    if (requiredMissing) { setMessage(t.missing); return }
     if (!db || !userId) { setMessage(t.error); return }
     setStatus('sending'); setMessage('')
     const clean = Object.fromEntries(Object.entries(answers).map(([key, value]) => [key, typeof value === 'string' ? value.trim().slice(0, 500) : value]))
@@ -112,25 +129,26 @@ export default function MvpSurvey({ db, userId, locale = 'pt', onExplore, onSubm
       const { error } = await db.from('mvp_feedback').insert({ user_id: userId, locale, answers: clean })
       if (error && error.code !== '23505') throw error
       onSubmitted?.()
+      setSavedResponse({ created_at: new Date().toISOString(), locale, answers: clean })
       setStatus('sent')
     } catch { setStatus('idle'); setMessage(t.error) }
   }
   if (status === 'loading') return <main className="survey-page" role="status">{t.loading}</main>
-  if (status === 'sent') return <main className="survey-page survey-complete"><div className="survey-success-icon"><Check size={36} /></div><span className="survey-eyebrow">TURISTAÍ · MVP</span><h1>{t.success}</h1><p>{t.saved}</p><button onClick={onExplore}>{t.explore} <ArrowRight size={18} /></button></main>
+  if (status === 'sent') return <main className="survey-page survey-complete"><div className="survey-success-icon"><Check size={36} /></div><span className="survey-eyebrow">TURISTAÍ · MVP</span><h1>{t.success}</h1><p>{t.saved}</p><section className="feedback-own-response"><h2>{locale === 'pt' ? 'Suas respostas' : locale === 'es' ? 'Tus respuestas' : 'Your answers'}</h2><FeedbackAnswers answers={savedResponse?.answers} locale={savedResponse?.locale || locale} /></section><button onClick={onExplore}>{t.explore} <ArrowRight size={18} /></button></main>
 
   function choice(question, value) {
     const selected = question.type === 'multi' ? (answers[question.key] || []).includes(value) : answers[question.key] === value
     return <button type="button" key={value} className={`survey-choice ${selected ? 'selected' : ''}`} onClick={() => question.type === 'multi' ? toggle(question.key, value) : update(question.key, value)} aria-pressed={selected}><span className="survey-control">{selected && <Check size={13} />}</span>{t.labels[value]}</button>
   }
   function extra(key, prompt, show) { return show && <input className="survey-other" value={answers[key] || ''} onChange={event => update(key, event.target.value)} placeholder={prompt} maxLength={500} aria-label={prompt} /> }
-  return <main className="survey-page"><header className="survey-hero"><span className="survey-eyebrow"><ClipboardList size={17} /> {t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div className="survey-progress"><span>{completed}/{questions.length} {t.progress}</span><div><b style={{ width: `${completed / questions.length * 100}%` }} /></div></div></header><form onSubmit={submit} noValidate>
-    {questions.map((question, index) => <React.Fragment key={question.key}>{sections[index] && <h2 className="survey-section-title">{t.sections[sections[index]]}</h2>}<fieldset className="survey-question"><legend>{index + 1}. {t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[question.key] && <p>{t.hints[question.key]}</p>}
+  return <main className="survey-page"><header className="survey-hero"><span className="survey-eyebrow"><ClipboardList size={17} /> {t.eyebrow}</span><h1>{t.title}</h1><p>{t.intro}</p><div className="survey-progress"><span>{completed}/{activeQuestions.length} {t.progress}</span><div><b style={{ width: `${completed / activeQuestions.length * 100}%` }} /></div></div></header><form onSubmit={submit} noValidate>
+    {activeQuestions.map((question, activeIndex) => { const index = questions.indexOf(question); return <React.Fragment key={question.key}>{activeIndex === 0 && <h2 className="survey-section-title">{t.sections.first}</h2>}{activeIndex === 4 && <h2 className="survey-section-title">{t.sections.features}</h2>}{activeIndex === 7 && <h2 className="survey-section-title">{t.sections.overall}</h2>}<fieldset className="survey-question"><legend>{activeIndex + 1}. {t.q[index]}{question.optional && <small> ({t.optional})</small>}</legend>{t.hints[question.key] && <p>{t.hints[question.key]}</p>}
       {question.options && <div className="survey-options">{question.options.map(value => choice(question, value))}</div>}
       {question.type === 'text' && <textarea rows={3} maxLength={500} value={answers[question.key] || ''} onChange={event => update(question.key, event.target.value)} placeholder={t.placeholders[question.key]} aria-label={t.placeholders[question.key]} />}
       {question.key === 'useful' && extra('usefulOther', t.otherPrompt, answers.useful === 'other')}
       {question.key === 'blocker' && extra('blockerDetail', t.blockerPrompt, blockerNeedsDetail(answers.blocker))}
       {question.type === 'rating' && <div className="survey-scale survey-rating">{Array.from({ length: 11 }, (_, value) => <button type="button" key={value} className={answers.rating === value ? 'selected' : ''} onClick={() => update('rating', value)} aria-pressed={answers.rating === value}>{value}</button>)}</div>}
-    </fieldset></React.Fragment>)}
+    </fieldset></React.Fragment> })}
     <div className="survey-submit"><p>{t.privacy}</p>{message && <p className="survey-error" role="alert">{message}</p>}<button disabled={status === 'sending'}>{status === 'sending' ? t.sending : t.send} <ArrowRight size={18} /></button></div>
   </form></main>
 }
